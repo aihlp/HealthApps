@@ -67,14 +67,6 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <activity
-            android:name="androidx.compose.ui.tooling.PreviewActivity"
-            android:exported="true" />
-        <activity
-            android:name="androidx.activity.ComponentActivity"
-            android:exported="true"
-            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
-
         <service
             android:name="androidx.health.platform.client.impl.sdkservice.HealthDataSdkService"
             android:enabled="true"
@@ -83,6 +75,10 @@
                 <action android:name="androidx.health.platform.client.ACTION_BIND_SDK_SERVICE" />
             </intent-filter>
         </service>
+
+        <activity
+            android:name="androidx.compose.ui.tooling.PreviewActivity"
+            android:exported="true" />
 
         <provider
             android:name="androidx.startup.InitializationProvider"
@@ -200,6 +196,11 @@
         <uses-library
             android:name="androidx.window.sidecar"
             android:required="false" />
+
+        <activity
+            android:name="androidx.activity.ComponentActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
 
         <service
             android:name="androidx.room.MultiInstanceInvalidationService"

@@ -34,6 +34,7 @@ object LisinoprilDefinitions {
                 title = "Healthy",
                 icon = "activity",
                 colorRole = TagColorRole.Healthy,
+                colorHex = "#15803D",
                 tags = listOf("Walking", "Cardio", "Stretching", "Good Sleep", "Low Salt Diet", "Breathing Exercises", "Vegetables"),
                 otherEnabled = true
             ),
@@ -42,6 +43,7 @@ object LisinoprilDefinitions {
                 title = "Unhealthy",
                 icon = "warning",
                 colorRole = TagColorRole.Unhealthy,
+                colorHex = "#DC2626",
                 tags = listOf("Alcohol", "Smoking", "Fast Food", "Salt", "Irregular Eating", "Energy Drinks", "Poor Sleep", "Long Sitting"),
                 otherEnabled = true
             ),
@@ -50,6 +52,7 @@ object LisinoprilDefinitions {
                 title = "Symptoms / Side effects",
                 icon = "symptoms",
                 colorRole = TagColorRole.Symptom,
+                colorHex = "#7C3AED",
                 tags = listOf("Headache", "Dizziness", "Fatigue", "Fast Heartbeat", "Coordination Problems", "Weakness", "Nausea", "Itchy Skin", "Dry Cough", "Swelling"),
                 otherEnabled = true
             ),
@@ -58,15 +61,8 @@ object LisinoprilDefinitions {
                 title = "Other Medications",
                 icon = "medication",
                 colorRole = TagColorRole.Medication,
+                colorHex = "#2563EB",
                 tags = listOf("Aspirin", "Statin", "Beta Blocker", "Diuretic", "Calcium Channel Blocker", "Other Medication"),
-                otherEnabled = true
-            ),
-            TagGroupDefinition(
-                id = "side_effects",
-                title = "Side Effects",
-                icon = "symptoms",
-                colorRole = TagColorRole.Symptom,
-                tags = listOf("Dry Cough", "Dizziness", "Fatigue", "Itchy Skin", "Swelling", "Nausea"),
                 otherEnabled = true
             ),
             TagGroupDefinition(
@@ -74,6 +70,7 @@ object LisinoprilDefinitions {
                 title = "Custom",
                 icon = "custom",
                 colorRole = TagColorRole.Neutral,
+                colorHex = "#6B7280",
                 tags = emptyList(),
                 otherEnabled = true
             )
@@ -165,7 +162,6 @@ object LisinoprilDefinitions {
             TagGroupConfig("healthy", "Healthy"),
             TagGroupConfig("unhealthy", "Unhealthy"),
             TagGroupConfig("symptoms", "Symptoms"),
-            TagGroupConfig("side_effects", "Side Effects"),
             TagGroupConfig("other_medications", "Other Medications"),
             TagGroupConfig("custom", "Custom")
         ),
@@ -176,7 +172,6 @@ object LisinoprilDefinitions {
             CountActionStatusRule(actionKey = "medication", status = "missed"),
             AdherenceRule(actionKey = "medication", positiveStatus = "taken", negativeStatus = "missed"),
             FrequentTagRule(groupKey = "symptoms"),
-            FrequentTagRule(groupKey = "side_effects"),
             FrequentTagRule(groupKey = "healthy"),
             FrequentTagRule(groupKey = "unhealthy"),
             FrequentTagRule(groupKey = "other_medications"),
@@ -187,6 +182,14 @@ object LisinoprilDefinitions {
             ExtremeValueRule(metricKey = "sys", mode = "lowest"),
             ExtremeValueRule(metricKey = "pulse", mode = "highest")
         ),
+        dashboardMetricOrder = listOf(
+            "dashboard_avg_sys",
+            "dashboard_avg_dia",
+            "dashboard_avg_pulse",
+            "dashboard_adherence",
+            "dashboard_missed_medication",
+            "dashboard_records"
+        ),
         thresholds = AnalyticsThresholds(
             minRecordsForDashboard = 3,
             minRecordsForFindings = 5,
@@ -194,7 +197,7 @@ object LisinoprilDefinitions {
             minOccurrencesForCombination = 3,
             minGroupSizeForComparison = 2,
             minDifferencePercent = 8.0,
-            maxFindingCards = 6
+            maxFindingCards = 50
         )
     )
 }

@@ -86,6 +86,7 @@ data class TagGroupDefinition(
     val title: String,
     val icon: String,
     val colorRole: TagColorRole,
+    val colorHex: String,
     val tags: List<String>,
     val otherEnabled: Boolean
 )
@@ -162,7 +163,7 @@ data class AnalyticsThresholds(
     val minOccurrencesForCombination: Int = 3,
     val minGroupSizeForComparison: Int = 3,
     val minDifferencePercent: Double = 8.0,
-    val maxFindingCards: Int = 6
+    val maxFindingCards: Int = 50
 )
 
 data class AnalyticsConfig(

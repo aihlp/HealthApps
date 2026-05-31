@@ -62,12 +62,12 @@ public final class CustomTagDao_Impl implements CustomTagDao {
   }
 
   @Override
-  public Object upsert(final CustomTagEntity tag, final Continuation<? super Unit> arg1) {
+  public Object upsert(final CustomTagEntity tag, final Continuation<? super Unit> $completion) {
     if (tag == null) throw new NullPointerException();
     return DBUtil.performSuspending(__db, false, true, (_connection) -> {
       __insertAdapterOfCustomTagEntity.insert(_connection, tag);
       return Unit.INSTANCE;
-    }, arg1);
+    }, $completion);
   }
 
   @Override
@@ -114,7 +114,7 @@ public final class CustomTagDao_Impl implements CustomTagDao {
   }
 
   @Override
-  public Object getTags(final Continuation<? super List<CustomTagEntity>> arg0) {
+  public Object getTags(final Continuation<? super List<CustomTagEntity>> $completion) {
     final String _sql = "SELECT * FROM custom_tags ORDER BY createdAt ASC";
     return DBUtil.performSuspending(__db, true, false, (_connection) -> {
       final SQLiteStatement _stmt = _connection.prepare(_sql);
@@ -153,11 +153,11 @@ public final class CustomTagDao_Impl implements CustomTagDao {
       } finally {
         _stmt.close();
       }
-    }, arg0);
+    }, $completion);
   }
 
   @Override
-  public Object clear(final Continuation<? super Unit> arg0) {
+  public Object clear(final Continuation<? super Unit> $completion) {
     final String _sql = "DELETE FROM custom_tags";
     return DBUtil.performSuspending(__db, false, true, (_connection) -> {
       final SQLiteStatement _stmt = _connection.prepare(_sql);
@@ -167,7 +167,7 @@ public final class CustomTagDao_Impl implements CustomTagDao {
       } finally {
         _stmt.close();
       }
-    }, arg0);
+    }, $completion);
   }
 
   @NonNull

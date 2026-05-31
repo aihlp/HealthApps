@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -25,12 +26,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.border
 import com.medmonitoring.app.ui.MedViewModel
 import com.medmonitoring.app.ui.RecordInputState
 import com.medmonitoring.core.config.ConfigAudit
@@ -333,7 +336,7 @@ private fun TagGroupsBlock(viewModel: MedViewModel, customTags: List<Pair<String
         val selected = viewModel.selectedTags[group.id].orEmpty()
         val extra = customTags.filter { it.first == group.id }.map { it.second }
         val tags = (group.tags + extra).distinct()
-        val color = group.colorRole.materialColor()
+        val color = group.configColor()
         Section(title = group.title, titleColor = color) {
             Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
                 FlowRow(
@@ -341,22 +344,19 @@ private fun TagGroupsBlock(viewModel: MedViewModel, customTags: List<Pair<String
                     verticalArrangement = Arrangement.spacedBy(AppSpacing.chipGap)
                 ) {
                     tags.forEach { tag ->
-                        FilterChip(
+                        SelectableTagChip(
+                            label = tag,
+                            color = color,
                             selected = selected.contains(tag),
-                            onClick = { viewModel.toggleTag(group.id, tag) },
-                            label = { Text(tag) },
-                            colors = FilterChipDefaults.filterChipColors(
-                                labelColor = color,
-                                selectedContainerColor = color.copy(alpha = 0.14f),
-                                selectedLabelColor = color
-                            )
+                            onClick = { viewModel.toggleTag(group.id, tag) }
                         )
                     }
                     if (group.otherEnabled) {
-                        FilterChip(
+                        SelectableTagChip(
+                            label = "Other",
+                            color = color,
                             selected = false,
-                            onClick = { viewModel.setOtherInput(group.id, viewModel.otherInputs[group.id] ?: " ") },
-                            label = { Text("Other") }
+                            onClick = { viewModel.setOtherInput(group.id, viewModel.otherInputs[group.id] ?: " ") }
                         )
                     }
                 }
@@ -374,18 +374,6 @@ private fun TagGroupsBlock(viewModel: MedViewModel, customTags: List<Pair<String
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun TagColorRole.materialColor(): Color {
-    val scheme = MaterialTheme.colorScheme
-    return when (this) {
-        TagColorRole.Healthy -> scheme.primary
-        TagColorRole.Unhealthy -> scheme.error
-        TagColorRole.Symptom -> scheme.tertiary
-        TagColorRole.Medication -> scheme.secondary
-        TagColorRole.Neutral -> scheme.outline
     }
 }
 
@@ -543,7 +531,7 @@ private fun FindingCard(finding: FindingCardModel) {
             ) {
                 finding.metrics.drop(1).take(3).forEach { metric ->
                     val value = metric.unit?.let { "${metric.value} $it" } ?: metric.value
-                    CompactTagChip("${metric.label}: $value", finding.severity.tagColorRole())
+                    CompactTagChip("${metric.label}: $value", finding.severity.metricChipColor())
                 }
             }
         }
@@ -597,7 +585,7 @@ private fun HistoryCards(records: List<LisinoprilRecord>, tagGroups: List<TagGro
                             }
                         }
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.chipGap)) {
                         tagGroups.forEach { group ->
                             val tags = record.tagsForGroup(group.id)
                             if (tags.isNotEmpty()) {
@@ -605,7 +593,7 @@ private fun HistoryCards(records: List<LisinoprilRecord>, tagGroups: List<TagGro
                                     horizontalArrangement = Arrangement.spacedBy(AppSpacing.chipGap),
                                     verticalArrangement = Arrangement.spacedBy(AppSpacing.chipGap)
                                 ) {
-                                    tags.forEach { tag -> CompactTagChip(tag, group.colorRole) }
+                                    tags.forEach { tag -> CompactTagChip(tag, group.configColor()) }
                                 }
                             }
                         }
@@ -617,38 +605,93 @@ private fun HistoryCards(records: List<LisinoprilRecord>, tagGroups: List<TagGro
     }
 }
 
-private fun LisinoprilRecord.tagsWithRoles(groups: List<TagGroupDefinition>): List<Pair<String, TagColorRole>> {
-    return groups.flatMap { group -> tagsForGroup(group.id).map { it to group.colorRole } }
+private fun LisinoprilRecord.tagsWithRoles(groups: List<TagGroupDefinition>): List<Pair<String, Color>> {
+    return groups.flatMap { group -> tagsForGroup(group.id).map { it to group.configColor() } }
 }
 
-private fun FindingSeverity.tagColorRole(): TagColorRole {
+@Composable
+private fun FindingSeverity.metricChipColor(): Color {
     return when (this) {
-        FindingSeverity.Positive -> TagColorRole.Healthy
-        FindingSeverity.Risk -> TagColorRole.Unhealthy
-        FindingSeverity.Neutral -> TagColorRole.Neutral
+        FindingSeverity.Positive -> Color(0xFF15803D)
+        FindingSeverity.Risk -> MaterialTheme.colorScheme.error
+        FindingSeverity.Neutral -> MaterialTheme.colorScheme.outline
+    }
+}
+
+private fun TagGroupDefinition.configColor(): Color {
+    return colorHex.toComposeColor() ?: Color(0xFF6B7280)
+}
+
+private fun String.toComposeColor(): Color? {
+    val hex = removePrefix("#")
+    val value = hex.toLongOrNull(16) ?: return null
+    return when (hex.length) {
+        6 -> Color(0xFF000000 or value)
+        8 -> Color(value)
+        else -> null
     }
 }
 
 @Composable
-private fun CompactTagChip(label: String, role: TagColorRole) {
-    val color = role.materialColor()
-    AssistChip(
-        onClick = {},
-        label = { Text(label, style = MaterialTheme.typography.labelMedium) },
-        colors = AssistChipDefaults.assistChipColors(
-            containerColor = color.copy(alpha = 0.10f),
-            labelColor = color
-        )
+private fun CompactTagChip(label: String, color: Color) {
+    val labelColor = if (color.luminance() < 0.35f) color else color.copy(
+        red = color.red * 0.55f,
+        green = color.green * 0.55f,
+        blue = color.blue * 0.55f
     )
+    Surface(
+        color = color.copy(alpha = 0.06f),
+        shape = MaterialTheme.shapes.small,
+        modifier = Modifier
+            .height(30.dp)
+            .border(0.5.dp, color.copy(alpha = 0.28f), MaterialTheme.shapes.small)
+    ) {
+        Box(
+            modifier = Modifier.padding(horizontal = 10.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(label, style = MaterialTheme.typography.labelMedium, color = labelColor, maxLines = 1)
+        }
+    }
+}
+
+@Composable
+private fun SelectableTagChip(
+    label: String,
+    color: Color,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val base = if (selected) color.copy(alpha = 0.18f) else color.copy(alpha = 0.08f)
+    val border = if (selected) color.copy(alpha = 0.55f) else color.copy(alpha = 0.30f)
+    val labelColor = if (color.luminance() < 0.35f) color else color.copy(
+        red = color.red * 0.55f,
+        green = color.green * 0.55f,
+        blue = color.blue * 0.55f
+    )
+    Surface(
+        color = base,
+        shape = MaterialTheme.shapes.small,
+        modifier = Modifier
+            .height(30.dp)
+            .border(0.5.dp, border, MaterialTheme.shapes.small)
+            .clickable { onClick() }
+    ) {
+        Box(
+            modifier = Modifier.padding(horizontal = 10.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(label, style = MaterialTheme.typography.labelMedium, color = labelColor, maxLines = 1)
+        }
+    }
 }
 
 private fun LisinoprilRecord.tagsForGroup(groupId: String): List<String> {
     return when (groupId) {
         "healthy" -> healthyTags
         "unhealthy" -> unhealthyTags
-        "symptoms" -> symptomTags
+        "symptoms" -> (symptomTags + sideEffectTags).distinct()
         "other_medications" -> otherMedicationTags
-        "side_effects" -> sideEffectTags
         "custom" -> customTags
         else -> emptyList()
     }

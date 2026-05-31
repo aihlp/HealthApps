@@ -74,16 +74,16 @@ public final class RawEventDao_Impl implements RawEventDao {
   }
 
   @Override
-  public Object insert(final RawEventEntity raw, final Continuation<? super Unit> arg1) {
+  public Object insert(final RawEventEntity raw, final Continuation<? super Unit> $completion) {
     if (raw == null) throw new NullPointerException();
     return DBUtil.performSuspending(__db, false, true, (_connection) -> {
       __insertAdapterOfRawEventEntity.insert(_connection, raw);
       return Unit.INSTANCE;
-    }, arg1);
+    }, $completion);
   }
 
   @Override
-  public Object getUnprocessed(final Continuation<? super List<RawEventEntity>> arg0) {
+  public Object getUnprocessed(final Continuation<? super List<RawEventEntity>> $completion) {
     final String _sql = "SELECT * FROM raw_events WHERE processed = 0 ORDER BY capturedAt ASC";
     return DBUtil.performSuspending(__db, true, false, (_connection) -> {
       final SQLiteStatement _stmt = _connection.prepare(_sql);
@@ -144,12 +144,12 @@ public final class RawEventDao_Impl implements RawEventDao {
       } finally {
         _stmt.close();
       }
-    }, arg0);
+    }, $completion);
   }
 
   @Override
   public Object updateProcessedState(final String id, final boolean processed, final String error,
-      final Continuation<? super Unit> arg3) {
+      final Continuation<? super Unit> $completion) {
     final String _sql = "UPDATE raw_events SET processed = ?, error = ? WHERE id = ?";
     return DBUtil.performSuspending(__db, false, true, (_connection) -> {
       final SQLiteStatement _stmt = _connection.prepare(_sql);
@@ -174,11 +174,11 @@ public final class RawEventDao_Impl implements RawEventDao {
       } finally {
         _stmt.close();
       }
-    }, arg3);
+    }, $completion);
   }
 
   @Override
-  public Object clear(final Continuation<? super Unit> arg0) {
+  public Object clear(final Continuation<? super Unit> $completion) {
     final String _sql = "DELETE FROM raw_events";
     return DBUtil.performSuspending(__db, false, true, (_connection) -> {
       final SQLiteStatement _stmt = _connection.prepare(_sql);
@@ -188,7 +188,7 @@ public final class RawEventDao_Impl implements RawEventDao {
       } finally {
         _stmt.close();
       }
-    }, arg0);
+    }, $completion);
   }
 
   @NonNull

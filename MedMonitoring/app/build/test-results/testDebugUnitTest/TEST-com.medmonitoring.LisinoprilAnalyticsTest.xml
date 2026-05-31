@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.medmonitoring.LisinoprilAnalyticsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-05-31T06:46:49.828Z" hostname="TIKHO" time="0.045">
+<testsuite name="com.medmonitoring.LisinoprilAnalyticsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-05-31T07:42:51.019Z" hostname="TIKHO" time="0.097">
   <properties/>
-  <testcase name="symptomAndUnhealthyFindingsAreRiskColoredByAnalyticsResult" classname="com.medmonitoring.LisinoprilAnalyticsTest" time="0.03"/>
-  <testcase name="riskFindingsArePrioritizedBeforeNeutralCards" classname="com.medmonitoring.LisinoprilAnalyticsTest" time="0.011"/>
+  <testcase name="symptomAndUnhealthyFindingsAreRiskColoredByAnalyticsResult" classname="com.medmonitoring.LisinoprilAnalyticsTest" time="0.081"/>
+  <testcase name="riskFindingsArePrioritizedBeforeNeutralCards" classname="com.medmonitoring.LisinoprilAnalyticsTest" time="0.01"/>
   <testcase name="frequencyAnalyticsReturnsMostCommonTagsAsFindings" classname="com.medmonitoring.LisinoprilAnalyticsTest" time="0.001"/>
-  <testcase name="findingsAppearAfterFiveRecordsForLisinopril" classname="com.medmonitoring.LisinoprilAnalyticsTest" time="0.0"/>
+  <testcase name="findingsAppearAfterFiveRecordsForLisinopril" classname="com.medmonitoring.LisinoprilAnalyticsTest" time="0.001"/>
   <testcase name="actionComparisonUsesSeverityFromRuleResult" classname="com.medmonitoring.LisinoprilAnalyticsTest" time="0.001"/>
   <testcase name="adherenceIsCalculatedFromTakenAndMissedRecords" classname="com.medmonitoring.LisinoprilAnalyticsTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>

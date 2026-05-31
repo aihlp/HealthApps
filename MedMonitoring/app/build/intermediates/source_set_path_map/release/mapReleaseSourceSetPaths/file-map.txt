@@ -1,0 +1,62 @@
+com.medmonitoring.app-resValues-0 C:\Archive\Health Apps\MedMonitoring\app\build\generated\res\resValues\release
+com.medmonitoring.app-updated_navigation_xml-1 C:\Archive\Health Apps\MedMonitoring\app\build\generated\updated_navigation_xml\release
+com.medmonitoring.app-packageReleaseResources-2 C:\Archive\Health Apps\MedMonitoring\app\build\intermediates\incremental\release\packageReleaseResources\merged.dir
+com.medmonitoring.app-packageReleaseResources-3 C:\Archive\Health Apps\MedMonitoring\app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir
+com.medmonitoring.app-release-4 C:\Archive\Health Apps\MedMonitoring\app\build\intermediates\merged_res\release\mergeReleaseResources
+com.medmonitoring.app-main-5 C:\Archive\Health Apps\MedMonitoring\app\src\main\res
+com.medmonitoring.app-release-6 C:\Archive\Health Apps\MedMonitoring\app\src\release\res
+com.medmonitoring.app-navigation-runtime-ktx-2.7.7-7 C:\Users\admin\.gradle\caches\8.13\transforms\03906b4c7bd1e2ebca225e5b734820cb\transformed\navigation-runtime-ktx-2.7.7\res
+com.medmonitoring.app-lifecycle-viewmodel-savedstate-release-8 C:\Users\admin\.gradle\caches\8.13\transforms\05415f9e6609f52ea45652766731dafe\transformed\lifecycle-viewmodel-savedstate-release\res
+com.medmonitoring.app-datastore-core-release-9 C:\Users\admin\.gradle\caches\8.13\transforms\173aeeae7ca8dcda0001f7939aa2feb4\transformed\datastore-core-release\res
+com.medmonitoring.app-work-runtime-ktx-2.9.0-10 C:\Users\admin\.gradle\caches\8.13\transforms\17ce8ad78b09d0b54a1ed91f61e9ba72\transformed\work-runtime-ktx-2.9.0\res
+com.medmonitoring.app-hilt-navigation-1.2.0-11 C:\Users\admin\.gradle\caches\8.13\transforms\1d2de987619d9b665686e4408d6027ad\transformed\hilt-navigation-1.2.0\res
+com.medmonitoring.app-fragment-1.5.4-12 C:\Users\admin\.gradle\caches\8.13\transforms\1fc656ef2c787af6899caf01875c56d9\transformed\fragment-1.5.4\res
+com.medmonitoring.app-ui-text-13 C:\Users\admin\.gradle\caches\8.13\transforms\21755dc87c651d20d20067177600a868\transformed\ui-text\res
+com.medmonitoring.app-appcompat-1.7.1-14 C:\Users\admin\.gradle\caches\8.13\transforms\27ac802777c86dbeff2e76002f2f348c\transformed\appcompat-1.7.1\res
+com.medmonitoring.app-core-runtime-2.2.0-15 C:\Users\admin\.gradle\caches\8.13\transforms\2b200979af50a9ddcc063de2da0c48b1\transformed\core-runtime-2.2.0\res
+com.medmonitoring.app-lifecycle-viewmodel-ktx-2.9.4-16 C:\Users\admin\.gradle\caches\8.13\transforms\3768ab51afb2fe26beea2b364c67305a\transformed\lifecycle-viewmodel-ktx-2.9.4\res
+com.medmonitoring.app-material-icons-extended-release-17 C:\Users\admin\.gradle\caches\8.13\transforms\37cd88352cbabd9207f8cc0130389c05\transformed\material-icons-extended-release\res
+com.medmonitoring.app-ui-18 C:\Users\admin\.gradle\caches\8.13\transforms\3e1fff7b87a4e006fa69b5a14476d641\transformed\ui\res
+com.medmonitoring.app-appcompat-resources-1.7.1-19 C:\Users\admin\.gradle\caches\8.13\transforms\4384fcc68c2d22272c5a5d6d795a1d12\transformed\appcompat-resources-1.7.1\res
+com.medmonitoring.app-activity-1.8.2-20 C:\Users\admin\.gradle\caches\8.13\transforms\4605298aaa13fa47993e2781745d6f89\transformed\activity-1.8.2\res
+com.medmonitoring.app-foundation-21 C:\Users\admin\.gradle\caches\8.13\transforms\49a94fd54f2b795d79c75c0a7bd6a876\transformed\foundation\res
+com.medmonitoring.app-material3-22 C:\Users\admin\.gradle\caches\8.13\transforms\55450e486afe8be5f44db506ac0fe4b6\transformed\material3\res
+com.medmonitoring.app-material-icons-core-release-23 C:\Users\admin\.gradle\caches\8.13\transforms\5946f19229588b208eca6707bef48769\transformed\material-icons-core-release\res
+com.medmonitoring.app-customview-poolingcontainer-1.0.0-24 C:\Users\admin\.gradle\caches\8.13\transforms\6507d7cd3c00a9b7842b3b13b28ac279\transformed\customview-poolingcontainer-1.0.0\res
+com.medmonitoring.app-profileinstaller-1.4.0-25 C:\Users\admin\.gradle\caches\8.13\transforms\68166de521b9f7c74a7acfdee7ddcf3f\transformed\profileinstaller-1.4.0\res
+com.medmonitoring.app-lifecycle-livedata-2.9.4-26 C:\Users\admin\.gradle\caches\8.13\transforms\6efb52baf919aabfb4a592e2b2a2d0db\transformed\lifecycle-livedata-2.9.4\res
+com.medmonitoring.app-graphics-path-1.0.1-27 C:\Users\admin\.gradle\caches\8.13\transforms\7012348ab0c9340620207fe26dfb86ea\transformed\graphics-path-1.0.1\res
+com.medmonitoring.app-transition-1.6.0-28 C:\Users\admin\.gradle\caches\8.13\transforms\71675a108a1dd48e60d4641772b9623f\transformed\transition-1.6.0\res
+com.medmonitoring.app-emoji2-views-helper-1.4.0-29 C:\Users\admin\.gradle\caches\8.13\transforms\73385a6669519695a7fe6eeffb0e715c\transformed\emoji2-views-helper-1.4.0\res
+com.medmonitoring.app-connect-client-1.1.0-alpha07-30 C:\Users\admin\.gradle\caches\8.13\transforms\7404e80ce2d8a2edcf0fa3a0c577b4a3\transformed\connect-client-1.1.0-alpha07\res
+com.medmonitoring.app-window-1.5.0-31 C:\Users\admin\.gradle\caches\8.13\transforms\7809b4565b2633a183d8d1442dce9f15\transformed\window-1.5.0\res
+com.medmonitoring.app-navigation-common-2.7.7-32 C:\Users\admin\.gradle\caches\8.13\transforms\7a6ec1606aedda6d0aa841d7c6669bd7\transformed\navigation-common-2.7.7\res
+com.medmonitoring.app-room-ktx-2.8.4-33 C:\Users\admin\.gradle\caches\8.13\transforms\7a9588606c1d4df77e9ef0159b1562bd\transformed\room-ktx-2.8.4\res
+com.medmonitoring.app-navigation-compose-2.7.7-34 C:\Users\admin\.gradle\caches\8.13\transforms\7b5d01074e91cef28f8dad53aaf2c355\transformed\navigation-compose-2.7.7\res
+com.medmonitoring.app-core-1.17.0-35 C:\Users\admin\.gradle\caches\8.13\transforms\8893a50f40ecbc3b683f4ccafc9a5d36\transformed\core-1.17.0\res
+com.medmonitoring.app-savedstate-ktx-1.3.2-36 C:\Users\admin\.gradle\caches\8.13\transforms\889ed08f60009169134edb3038f42531\transformed\savedstate-ktx-1.3.2\res
+com.medmonitoring.app-lifecycle-runtime-release-37 C:\Users\admin\.gradle\caches\8.13\transforms\8fc10f456134822bc11353b003d2ffb3\transformed\lifecycle-runtime-release\res
+com.medmonitoring.app-lifecycle-runtime-compose-release-38 C:\Users\admin\.gradle\caches\8.13\transforms\95209d4c9c5b50154c502132f4745192\transformed\lifecycle-runtime-compose-release\res
+com.medmonitoring.app-navigation-runtime-2.7.7-39 C:\Users\admin\.gradle\caches\8.13\transforms\96eff129c338e59f1507a9404a3109a5\transformed\navigation-runtime-2.7.7\res
+com.medmonitoring.app-core-viewtree-1.0.0-40 C:\Users\admin\.gradle\caches\8.13\transforms\98418d2bc0161a81bfc79757e70cc99b\transformed\core-viewtree-1.0.0\res
+com.medmonitoring.app-datastore-release-41 C:\Users\admin\.gradle\caches\8.13\transforms\a1f790d13f358403c1f0886c35565439\transformed\datastore-release\res
+com.medmonitoring.app-lifecycle-viewmodel-compose-release-42 C:\Users\admin\.gradle\caches\8.13\transforms\a2a41bc087908d6685c41c5efbf1b366\transformed\lifecycle-viewmodel-compose-release\res
+com.medmonitoring.app-core-ktx-1.17.0-43 C:\Users\admin\.gradle\caches\8.13\transforms\a57374f9680d653fb0417dd78c4a3a97\transformed\core-ktx-1.17.0\res
+com.medmonitoring.app-lifecycle-service-2.9.4-44 C:\Users\admin\.gradle\caches\8.13\transforms\a815ffa46e80d5f8a7beb23f9e7c2980\transformed\lifecycle-service-2.9.4\res
+com.medmonitoring.app-tracing-1.2.0-45 C:\Users\admin\.gradle\caches\8.13\transforms\b87cf0da6514e59ef70dc5524282e484\transformed\tracing-1.2.0\res
+com.medmonitoring.app-work-runtime-2.9.0-46 C:\Users\admin\.gradle\caches\8.13\transforms\be97acfed4250a7b290ef7d1a3263c89\transformed\work-runtime-2.9.0\res
+com.medmonitoring.app-ui-graphics-47 C:\Users\admin\.gradle\caches\8.13\transforms\bed01d9149b7b886dae4bd0fcf0dd6f6\transformed\ui-graphics\res
+com.medmonitoring.app-activity-ktx-1.8.2-48 C:\Users\admin\.gradle\caches\8.13\transforms\c0eec70a5349abc1d9cc680bfbed6f9d\transformed\activity-ktx-1.8.2\res
+com.medmonitoring.app-datastore-preferences-release-49 C:\Users\admin\.gradle\caches\8.13\transforms\c543f2f61cc745768f17e632f25cc18b\transformed\datastore-preferences-release\res
+com.medmonitoring.app-navigation-common-ktx-2.7.7-50 C:\Users\admin\.gradle\caches\8.13\transforms\c6cb0adfc5d8d03bc19b0621a92c6ada\transformed\navigation-common-ktx-2.7.7\res
+com.medmonitoring.app-emoji2-1.4.0-51 C:\Users\admin\.gradle\caches\8.13\transforms\ca9c1eeabbbb23a90727e53c6ffb994e\transformed\emoji2-1.4.0\res
+com.medmonitoring.app-lifecycle-livedata-core-2.9.4-52 C:\Users\admin\.gradle\caches\8.13\transforms\ce60eb1fbd0ca0906d2a6d5e6bd2a484\transformed\lifecycle-livedata-core-2.9.4\res
+com.medmonitoring.app-activity-compose-1.8.2-53 C:\Users\admin\.gradle\caches\8.13\transforms\d02e0ef2dd8f2385baab4b9e8c1cb1ce\transformed\activity-compose-1.8.2\res
+com.medmonitoring.app-lifecycle-process-2.9.4-54 C:\Users\admin\.gradle\caches\8.13\transforms\d668917398186a2c0882273aba1cf6c0\transformed\lifecycle-process-2.9.4\res
+com.medmonitoring.app-savedstate-release-55 C:\Users\admin\.gradle\caches\8.13\transforms\d973477df5cd74924a685b64b07d62e1\transformed\savedstate-release\res
+com.medmonitoring.app-startup-runtime-1.1.1-56 C:\Users\admin\.gradle\caches\8.13\transforms\e0fcd5245c4494831db0f224e5579280\transformed\startup-runtime-1.1.1\res
+com.medmonitoring.app-lifecycle-viewmodel-release-57 C:\Users\admin\.gradle\caches\8.13\transforms\eec8c200051912a3a49a0eebca2cc034\transformed\lifecycle-viewmodel-release\res
+com.medmonitoring.app-runtime-saveable-58 C:\Users\admin\.gradle\caches\8.13\transforms\f2afc545249e9e4384d4cc7bb45a083d\transformed\runtime-saveable\res
+com.medmonitoring.app-annotation-experimental-1.5.0-59 C:\Users\admin\.gradle\caches\8.13\transforms\f2e91f2f990ec679da0947a284948581\transformed\annotation-experimental-1.5.0\res
+com.medmonitoring.app-lifecycle-livedata-core-ktx-2.9.4-60 C:\Users\admin\.gradle\caches\8.13\transforms\f4a6777af2d1e1feae3fb1b29cf1d8a7\transformed\lifecycle-livedata-core-ktx-2.9.4\res
+com.medmonitoring.app-hilt-navigation-compose-1.2.0-61 C:\Users\admin\.gradle\caches\8.13\transforms\f7fa51d4580124598f0c6a2290a39845\transformed\hilt-navigation-compose-1.2.0\res

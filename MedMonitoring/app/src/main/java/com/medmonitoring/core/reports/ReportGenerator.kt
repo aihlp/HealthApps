@@ -75,7 +75,7 @@ object JsonRecordCodec {
 object CsvRecordCodec {
     fun encode(records: List<LisinoprilRecord>): String {
         return buildString {
-            appendLine("datetime,status,dose,sys,dia,pulse,healthy,unhealthy,symptoms,other_medications,side_effects,custom,note")
+            appendLine("datetime,status,dose,sys,dia,pulse,healthy,unhealthy,symptoms,other_medications,custom,note")
             records.sortedBy { it.timestamp }.forEach { record ->
                 appendLine(
                     listOf(

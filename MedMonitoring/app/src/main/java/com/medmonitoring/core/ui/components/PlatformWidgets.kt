@@ -55,6 +55,8 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
+private val ChipGap = 8.dp
+
 @Composable
 fun GraphWidget(records: List<LisinoprilRecord>, definition: GraphDefinition, modifier: Modifier = Modifier) {
     val chartRecords = records.sortedBy { it.timestamp }
@@ -74,7 +76,10 @@ fun GraphWidget(records: List<LisinoprilRecord>, definition: GraphDefinition, mo
         Column(Modifier.padding(horizontal = 8.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val pulseBarColor = MaterialTheme.colorScheme.tertiaryContainer
             if (definition.showLegend) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(ChipGap),
+                    verticalArrangement = Arrangement.spacedBy(ChipGap)
+                ) {
                     definition.series.forEach { series ->
                         when (series.type) {
                             GraphSeriesType.Line -> ChartLegendItem(series.label, seriesColor(series.metricId), LegendShape.Line)
@@ -119,7 +124,6 @@ fun GraphWidget(records: List<LisinoprilRecord>, definition: GraphDefinition, mo
                 )
             }
             val takenMarkerColor = Color(0xFF0F8A5F)
-            val missedMarkerColor = Color(0xFFA73535)
             val sysColor = seriesColor("sys")
             val diaColor = seriesColor("dia")
             val sysValueLabel = rememberValueBadge(color = sysColor)
@@ -136,26 +140,11 @@ fun GraphWidget(records: List<LisinoprilRecord>, definition: GraphDefinition, mo
                     color = takenMarkerColor,
                     textSize = 18.sp,
                     textAlignment = Layout.Alignment.ALIGN_CENTER,
-                    lineCount = 2,
+                    lineCount = 3,
                     truncateAt = TextUtils.TruncateAt.END
                 ),
                 valueFormatter = remember {
-                    DefaultCartesianMarker.ValueFormatter { _, _ -> "\n\n\u2713" }
-                },
-                labelPosition = DefaultCartesianMarker.LabelPosition.Bottom,
-                indicator = null,
-                guideline = null
-            )
-            val missedMarker = rememberDefaultCartesianMarker(
-                label = rememberTextComponent(
-                    color = missedMarkerColor,
-                    textSize = 18.sp,
-                    textAlignment = Layout.Alignment.ALIGN_CENTER,
-                    lineCount = 2,
-                    truncateAt = TextUtils.TruncateAt.END
-                ),
-                valueFormatter = remember {
-                    DefaultCartesianMarker.ValueFormatter { _, _ -> "\n\n\u00d7" }
+                    DefaultCartesianMarker.ValueFormatter { _, _ -> "\n\n\uD83D\uDC8A" }
                 },
                 labelPosition = DefaultCartesianMarker.LabelPosition.Bottom,
                 indicator = null,
@@ -219,10 +208,7 @@ fun GraphWidget(records: List<LisinoprilRecord>, definition: GraphDefinition, mo
                             ),
                             persistentMarkers = {
                                 medicationMarkers.forEach { event ->
-                                    when (event.status) {
-                                        MedicationStatus.TAKEN -> takenMarker at event.x
-                                        MedicationStatus.MISSED -> missedMarker at event.x
-                                    }
+                                    if (event.status == MedicationStatus.TAKEN) takenMarker at event.x
                                 }
                             }
                         ),

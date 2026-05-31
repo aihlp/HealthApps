@@ -95,9 +95,9 @@ class ConfigCoverageTest {
         assertThrows(IllegalStateException::class.java) {
             ConfigStrictMode.assertStatisticsWidgetAllowed(uiWithoutDetails, WidgetType.AnalyticsDetailsWidget)
         }
-        val programWithoutSideEffects = program.copy(tagGroups = program.tagGroups.filterNot { it.id == "side_effects" })
+        val programWithoutSymptoms = program.copy(tagGroups = program.tagGroups.filterNot { it.id == "symptoms" })
         assertThrows(IllegalStateException::class.java) {
-            ConfigStrictMode.assertTagGroupAllowed(programWithoutSideEffects, "side_effects")
+            ConfigStrictMode.assertTagGroupAllowed(programWithoutSymptoms, "symptoms")
         }
         val uiWithoutReminders = ui.copy(settingsSections = ui.settingsSections.filterNot { it == SettingsSectionType.RemindersSection })
         assertThrows(IllegalStateException::class.java) {
@@ -131,14 +131,14 @@ class ConfigCoverageTest {
     }
 
     @Test
-    fun removingSideEffectsTagGroupRemovesRecordHistoryAndCustomTagCreationPath() {
-        val programWithoutSideEffects = program.copy(tagGroups = program.tagGroups.filterNot { it.id == "side_effects" })
+    fun removingSymptomsTagGroupRemovesRecordHistoryAndCustomTagCreationPath() {
+        val programWithoutSymptoms = program.copy(tagGroups = program.tagGroups.filterNot { it.id == "symptoms" })
 
-        assertFalse(programWithoutSideEffects.tagGroups.any { it.id == "side_effects" })
-        assertEquals(emptyList<String>(), ConfigAudit.validate(programWithoutSideEffects, ui))
+        assertFalse(programWithoutSymptoms.tagGroups.any { it.id == "symptoms" })
+        assertEquals(emptyList<String>(), ConfigAudit.validate(programWithoutSymptoms, ui))
         ConfigStrictMode.isDebug = true
         assertThrows(IllegalStateException::class.java) {
-            ConfigStrictMode.assertTagGroupAllowed(programWithoutSideEffects, "side_effects")
+            ConfigStrictMode.assertTagGroupAllowed(programWithoutSymptoms, "symptoms")
         }
     }
 
@@ -168,6 +168,7 @@ class ConfigCoverageTest {
                 title = "",
                 icon = "fake",
                 colorRole = TagColorRole.Neutral,
+                colorHex = "#6B7280",
                 tags = emptyList(),
                 otherEnabled = true
             )

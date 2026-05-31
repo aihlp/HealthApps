@@ -63,7 +63,9 @@ class AnalyticsEngine @Inject constructor() {
             role = StatisticRole.Count,
             sourceRuleId = "dashboard"
         )
-        return metrics
+        if (config.dashboardMetricOrder.isEmpty()) return metrics
+        val order = config.dashboardMetricOrder.withIndex().associate { it.value to it.index }
+        return metrics.sortedBy { order[it.id] ?: Int.MAX_VALUE }
     }
 }
 
@@ -313,7 +315,7 @@ private val FindingSeverity.priority: Int
 private fun String.tagSeverity(): FindingSeverity {
     return when (this) {
         "healthy" -> FindingSeverity.Positive
-        "unhealthy", "symptoms", "side_effects" -> FindingSeverity.Risk
+        "unhealthy", "symptoms" -> FindingSeverity.Risk
         else -> FindingSeverity.Neutral
     }
 }

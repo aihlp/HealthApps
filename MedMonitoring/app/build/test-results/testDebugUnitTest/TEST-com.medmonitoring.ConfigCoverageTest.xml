@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.medmonitoring.ConfigCoverageTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-05-31T06:46:49.719Z" hostname="TIKHO" time="0.066">
+<testsuite name="com.medmonitoring.ConfigCoverageTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-05-31T07:42:51.120Z" hostname="TIKHO" time="0.018">
   <properties/>
-  <testcase name="strictModeFailsForUndeclaredElementsInDebug" classname="com.medmonitoring.ConfigCoverageTest" time="0.042"/>
-  <testcase name="removingSideEffectsTagGroupRemovesRecordHistoryAndCustomTagCreationPath" classname="com.medmonitoring.ConfigCoverageTest" time="0.009"/>
+  <testcase name="strictModeFailsForUndeclaredElementsInDebug" classname="com.medmonitoring.ConfigCoverageTest" time="0.002"/>
+  <testcase name="removingSymptomsTagGroupRemovesRecordHistoryAndCustomTagCreationPath" classname="com.medmonitoring.ConfigCoverageTest" time="0.005"/>
   <testcase name="tagGroupsAreFullyDeclaredAndSupportOtherPolicy" classname="com.medmonitoring.ConfigCoverageTest" time="0.0"/>
   <testcase name="removingAnalyticsDetailsWidgetRemovesStatisticsRendererWithoutHardcode" classname="com.medmonitoring.ConfigCoverageTest" time="0.001"/>
   <testcase name="metricsComeFromProgramDefinition" classname="com.medmonitoring.ConfigCoverageTest" time="0.0"/>
-  <testcase name="analyticsRuleWithoutRendererFailsConfigCoverage" classname="com.medmonitoring.ConfigCoverageTest" time="0.0"/>
-  <testcase name="userUiDoesNotContainForbiddenPlatformLabels" classname="com.medmonitoring.ConfigCoverageTest" time="0.008"/>
-  <testcase name="configAuditHasNoErrors" classname="com.medmonitoring.ConfigCoverageTest" time="0.0"/>
-  <testcase name="inputBlocksAndFactFieldsHaveRawEventMappings" classname="com.medmonitoring.ConfigCoverageTest" time="0.001"/>
+  <testcase name="analyticsRuleWithoutRendererFailsConfigCoverage" classname="com.medmonitoring.ConfigCoverageTest" time="0.001"/>
+  <testcase name="userUiDoesNotContainForbiddenPlatformLabels" classname="com.medmonitoring.ConfigCoverageTest" time="0.005"/>
+  <testcase name="configAuditHasNoErrors" classname="com.medmonitoring.ConfigCoverageTest" time="0.001"/>
+  <testcase name="inputBlocksAndFactFieldsHaveRawEventMappings" classname="com.medmonitoring.ConfigCoverageTest" time="0.0"/>
   <testcase name="analyticsSettingsDataActionsAndReminderTypesHaveRenderers" classname="com.medmonitoring.ConfigCoverageTest" time="0.0"/>
-  <testcase name="removingRemindersSectionRemovesSettingsRendererWithoutHardcode" classname="com.medmonitoring.ConfigCoverageTest" time="0.001"/>
-  <testcase name="everyUiWidgetExistsInRendererRegistry" classname="com.medmonitoring.ConfigCoverageTest" time="0.0"/>
+  <testcase name="removingRemindersSectionRemovesSettingsRendererWithoutHardcode" classname="com.medmonitoring.ConfigCoverageTest" time="0.0"/>
+  <testcase name="everyUiWidgetExistsInRendererRegistry" classname="com.medmonitoring.ConfigCoverageTest" time="0.001"/>
   <testcase name="invalidTagGroupFailsConfigCoverage" classname="com.medmonitoring.ConfigCoverageTest" time="0.0"/>
   <testcase name="unknownWidgetFailsConfigCoverageAndIsHiddenInReleaseStrictMode" classname="com.medmonitoring.ConfigCoverageTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>

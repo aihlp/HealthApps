@@ -1,0 +1,6 @@
+[
+    {
+        "merged": "com.medmonitoring.app-release-4:/xml_file_paths.xml.flat",
+        "source": "com.medmonitoring.app-main-5:/xml/file_paths.xml"
+    }
+]

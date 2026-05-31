@@ -110,7 +110,7 @@ class MedViewModel @Inject constructor(
                 put("unhealthyTags", selectedTags["unhealthy"].orEmpty().toJsonArray())
                 put("symptomTags", selectedTags["symptoms"].orEmpty().toJsonArray())
                 put("otherMedicationTags", selectedTags["other_medications"].orEmpty().toJsonArray())
-                put("sideEffectTags", selectedTags["side_effects"].orEmpty().toJsonArray())
+                put("sideEffectTags", buildJsonArray {})
                 put("customTags", selectedTags["custom"].orEmpty().toJsonArray())
                 put("note", state.note)
                 put("createdAt", Instant.now().toEpochMilli())
@@ -175,9 +175,8 @@ private fun LisinoprilRecord.toUserRecord(): UserRecord {
         tags = listOf(
             healthyTags.toTagEntries("healthy"),
             unhealthyTags.toTagEntries("unhealthy"),
-            symptomTags.toTagEntries("symptoms"),
+            (symptomTags + sideEffectTags).distinct().toTagEntries("symptoms"),
             otherMedicationTags.toTagEntries("other_medications"),
-            sideEffectTags.toTagEntries("side_effects"),
             customTags.toTagEntries("custom")
         ).flatten(),
         note = note,

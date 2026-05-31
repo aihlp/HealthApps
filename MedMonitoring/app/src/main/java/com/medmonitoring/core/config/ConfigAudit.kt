@@ -20,6 +20,7 @@ object ConfigAudit {
         program.tagGroups.forEach {
             if (it.id.isBlank()) errors += "Tag group has blank id"
             if (it.title.isBlank()) errors += "Tag group has blank title: ${it.id}"
+            if (!it.colorHex.matches(Regex("^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"))) errors += "Tag group has invalid color: ${it.id}"
             if (it.tags.isEmpty() && it.id != "custom") errors += "Tag group has no chips: ${it.id}"
         }
         ui.recordBlocks.forEach {

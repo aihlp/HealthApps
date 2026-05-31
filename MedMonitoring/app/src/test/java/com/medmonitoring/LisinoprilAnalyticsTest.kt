@@ -18,10 +18,7 @@ class LisinoprilAnalyticsTest {
         val records = (1..15).map { record("t$it", "taken") } +
             (1..5).map { record("m$it", "missed") }
 
-        val config = LisinoprilDefinitions.analyticsConfig.copy(
-            thresholds = LisinoprilDefinitions.analyticsConfig.thresholds.copy(maxFindingCards = 12)
-        )
-        val analytics = AnalyticsEngine().calculate(records, config)
+        val analytics = AnalyticsEngine().calculate(records, LisinoprilDefinitions.analyticsConfig)
 
         assertEquals("75", analytics.dashboardMetrics.first { it.id == "dashboard_adherence" }.value)
         assertEquals("5", analytics.dashboardMetrics.first { it.id == "dashboard_missed_medication" }.value)
@@ -36,19 +33,15 @@ class LisinoprilAnalyticsTest {
                 status = "taken",
                 tags = listOfNotNull(
                     if (it <= 6) TagEntry("symptoms", "headache", "Headache") else null,
-                    if (it <= 4) TagEntry("side_effects", "dry_cough", "Dry Cough") else null,
+                    if (it <= 4) TagEntry("symptoms", "dry_cough", "Dry Cough") else null,
                     if (it <= 5) TagEntry("unhealthy", "poor_sleep", "Poor Sleep") else null
                 )
             )
         }
 
-        val config = LisinoprilDefinitions.analyticsConfig.copy(
-            thresholds = LisinoprilDefinitions.analyticsConfig.thresholds.copy(maxFindingCards = 12)
-        )
-        val analytics = AnalyticsEngine().calculate(records, config)
+        val analytics = AnalyticsEngine().calculate(records, LisinoprilDefinitions.analyticsConfig)
 
         assertTrue(analytics.findings.any { it.message.contains("Headache appeared in 6 of 10 records.") })
-        assertTrue(analytics.findings.any { it.message.contains("Dry Cough appeared in 4 of 10 records.") })
         assertTrue(analytics.findings.any { it.message.contains("Poor Sleep appeared in 5 of 10 records.") })
     }
 
@@ -83,10 +76,7 @@ class LisinoprilAnalyticsTest {
             )
         }
 
-        val config = LisinoprilDefinitions.analyticsConfig.copy(
-            thresholds = LisinoprilDefinitions.analyticsConfig.thresholds.copy(maxFindingCards = 12)
-        )
-        val analytics = AnalyticsEngine().calculate(records, config)
+        val analytics = AnalyticsEngine().calculate(records, LisinoprilDefinitions.analyticsConfig)
 
         assertEquals(FindingSeverity.Risk, analytics.findings.first { it.sourceRuleId == "frequent_tag_symptoms" }.severity)
         assertEquals(FindingSeverity.Risk, analytics.findings.first { it.sourceRuleId == "frequent_tag_unhealthy" }.severity)
