@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:2:1-54:12
-INJECTED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:2:1-54:12
-INJECTED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:2:1-54:12
-INJECTED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:2:1-54:12
+ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:2:1-55:12
+INJECTED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:2:1-55:12
+INJECTED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:2:1-55:12
+INJECTED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:2:1-55:12
 MERGED from [androidx.datastore:datastore-preferences-android:1.1.1] C:\Users\admin\.gradle\caches\9.4.1\transforms\c168a5314873c59ecd49fea27e1f832f\transformed\datastore-preferences-release\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.datastore:datastore-android:1.1.1] C:\Users\admin\.gradle\caches\9.4.1\transforms\42736b28199cefd05be5ca640045b069\transformed\datastore-release\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.datastore:datastore-core-android:1.1.1] C:\Users\admin\.gradle\caches\9.4.1\transforms\eb0fd4e6f80ae05ff8eedde2e601a591\transformed\datastore-core-release\AndroidManifest.xml:2:1-7:12
@@ -127,8 +127,8 @@ MERGED from [androidx.work:work-runtime:2.9.0] C:\Users\admin\.gradle\caches\9.4
 	android:name
 		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:6:22-65
 application
-ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:8:5-52:19
-INJECTED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:8:5-52:19
+ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:8:5-53:19
+INJECTED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:8:5-53:19
 MERGED from [androidx.health.connect:connect-client:1.1.0-alpha07] C:\Users\admin\.gradle\caches\9.4.1\transforms\0e86490d9b715ed7c5b7d6f38d83ca39\transformed\connect-client-1.1.0-alpha07\AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.health.connect:connect-client:1.1.0-alpha07] C:\Users\admin\.gradle\caches\9.4.1\transforms\0e86490d9b715ed7c5b7d6f38d83ca39\transformed\connect-client-1.1.0-alpha07\AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.compose.ui:ui-tooling-android:1.10.0] C:\Users\admin\.gradle\caches\9.4.1\transforms\b51e0d5ea95221103fc60ebcdd98bc7c\transformed\ui-tooling\AndroidManifest.xml:22:5-26:19
@@ -155,80 +155,82 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\ad
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\admin\.gradle\caches\9.4.1\transforms\c02d2d6022ca45a4522702271756354e\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
 	android:extractNativeLibs
 		INJECTED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml
+	android:localeConfig
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:14:9-51
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.17.0] C:\Users\admin\.gradle\caches\9.4.1\transforms\ebc8402120aac832e1a5534213dd93af\transformed\core-1.17.0\AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:15:9-35
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:16:9-35
 	android:label
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:13:9-43
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:13:9-41
 	android:fullBackupContent
 		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:11:9-42
 	android:roundIcon
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:14:9-63
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:15:9-54
 	android:icon
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:12:9-58
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:12:9-43
 	android:allowBackup
 		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:10:9-36
 	android:theme
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:16:9-72
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:17:9-72
 	android:name
 		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:9:9-39
 activity#com.medmonitoring.app.MainActivity
-ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:18:9-26:20
+ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:19:9-27:20
 	android:exported
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:20:13-36
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:21:13-36
 	android:theme
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:21:13-76
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:22:13-76
 	android:name
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:19:13-41
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:20:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:22:13-25:29
+ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:23:13-26:29
 action#android.intent.action.MAIN
-ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:23:17-69
+ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:24:17-69
 	android:name
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:23:25-66
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:24:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:24:17-77
+ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:25:17-77
 	android:name
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:24:27-74
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:25:27-74
 receiver#com.medmonitoring.core.reminders.ReminderReceiver
-ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:28:9-31:40
+ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:29:9-32:40
 	android:enabled
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:30:13-35
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:31:13-35
 	android:exported
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:31:13-37
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:32:13-37
 	android:name
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:29:13-77
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:30:13-77
 receiver#com.medmonitoring.core.reminders.RebootReceiver
-ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:33:9-40:20
+ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:34:9-41:20
 	android:enabled
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:35:13-35
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:36:13-35
 	android:exported
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:36:13-36
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:37:13-36
 	android:name
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:34:13-75
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:35:13-75
 intent-filter#action:name:android.intent.action.BOOT_COMPLETED
-ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:37:13-39:29
+ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:38:13-40:29
 action#android.intent.action.BOOT_COMPLETED
-ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:38:17-79
+ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:39:17-79
 	android:name
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:38:25-76
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:39:25-76
 provider#androidx.core.content.FileProvider
-ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:42:9-50:20
+ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:43:9-51:20
 	android:grantUriPermissions
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:46:13-47
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:47:13-47
 	android:authorities
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:44:13-69
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:45:13-69
 	android:exported
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:45:13-37
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:46:13-37
 	android:name
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:43:13-62
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:44:13-62
 meta-data#android.support.FILE_PROVIDER_PATHS
-ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:47:13-49:54
+ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:48:13-50:54
 	android:resource
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:49:17-51
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:50:17-51
 	android:name
-		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:48:17-67
+		ADDED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml:49:17-67
 uses-sdk
 INJECTED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Archive\Health Apps\MedMonitoring\app\src\main\AndroidManifest.xml

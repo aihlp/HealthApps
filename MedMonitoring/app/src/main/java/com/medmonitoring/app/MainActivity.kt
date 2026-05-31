@@ -1,4 +1,4 @@
-package com.medmonitoring.app
+﻿package com.medmonitoring.app
 
 import android.app.AlarmManager
 import android.content.Context
@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -62,6 +63,7 @@ private object AppSpacing {
     val lg = 24.dp
     val sectionGap = 20.dp
 }
+
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -106,10 +108,10 @@ private fun LisinoprilApp(viewModel: MedViewModel) {
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text(viewModel.program.displayName) },
+                title = { Text(stringResource(R.string.app_name)) },
                 actions = {
                     IconButton(onClick = { showSettings = true }) {
-                        Icon(Icons.Default.Settings, contentDescription = "Settings")
+                        Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.settings))
                     }
                 }
             )
@@ -117,8 +119,8 @@ private fun LisinoprilApp(viewModel: MedViewModel) {
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             PrimaryTabRow(selectedTabIndex = tab) {
-                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("RECORD") })
-                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("STATISTICS") })
+                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.tab_record)) })
+                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.tab_statistics)) })
             }
             if (tab == 0) RecordScreen(viewModel) else StatisticsScreen(viewModel)
         }
@@ -132,6 +134,7 @@ private fun RecordScreen(viewModel: MedViewModel) {
     val records by viewModel.records.collectAsState()
     val customTags by viewModel.customTags.collectAsState()
     val state = viewModel.input.value
+    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     Scaffold(
@@ -142,7 +145,7 @@ private fun RecordScreen(viewModel: MedViewModel) {
                 ExtendedFloatingActionButton(
                     onClick = {
                         viewModel.saveRecord()
-                        scope.launch { snackbarHostState.showSnackbar("Record saved") }
+                        scope.launch { snackbarHostState.showSnackbar(context.getString(R.string.record_saved)) }
                     },
                     text = { Text(state.saveLabel(viewModel.program.saveActionDefinition)) },
                     icon = {}
@@ -210,10 +213,10 @@ private fun DateTimeRow(viewModel: MedViewModel) {
     val timePickerState = rememberTimePickerState(initialHour = current.hour, initialMinute = current.minute, is24Hour = true)
     Section {
         ListItem(
-            headlineContent = { Text("Record ${viewModel.formattedTimestamp()}", style = MaterialTheme.typography.titleMedium) },
+            headlineContent = { Text(stringResource(R.string.record_at, viewModel.formattedTimestamp()), style = MaterialTheme.typography.titleMedium) },
             trailingContent = {
                 IconButton(onClick = { showDatePicker = true }) {
-                    Icon(Icons.Default.Edit, contentDescription = "Edit date and time")
+                    Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit_date_time))
                 }
             },
             modifier = Modifier.fillMaxWidth()
@@ -228,9 +231,9 @@ private fun DateTimeRow(viewModel: MedViewModel) {
                     pendingDate = Instant.ofEpochMilli(millis).atZone(zoneId).toLocalDate()
                     showDatePicker = false
                     showTimePicker = true
-                }) { Text("OK") }
+                }) { Text(stringResource(R.string.ok)) }
             },
-            dismissButton = { TextButton(onClick = { showDatePicker = false }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { showDatePicker = false }) { Text(stringResource(R.string.cancel)) } }
         ) {
             DatePicker(state = datePickerState)
         }
@@ -244,9 +247,9 @@ private fun DateTimeRow(viewModel: MedViewModel) {
                     val time = LocalTime.of(timePickerState.hour, timePickerState.minute)
                     viewModel.setTimestamp(ZonedDateTime.of(date, time, zoneId).toInstant())
                     showTimePicker = false
-                }) { Text("OK") }
+                }) { Text(stringResource(R.string.ok)) }
             },
-            dismissButton = { TextButton(onClick = { showTimePicker = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { showTimePicker = false }) { Text(stringResource(R.string.cancel)) } },
             text = { TimePicker(state = timePickerState) }
         )
     }
@@ -263,11 +266,11 @@ private fun MedicationBlock(
     Section {
         Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
             ListItem(
-                headlineContent = { Text("Medication", fontWeight = FontWeight.SemiBold) },
+                headlineContent = { Text(stringResource(R.string.medication), fontWeight = FontWeight.SemiBold) },
                 supportingContent = { Text("Lisinopril ${state.doseText.ifBlank { "10" }} mg") },
                 trailingContent = {
                     IconButton(onClick = { showDoseEditor = true }) {
-                        Icon(Icons.Default.Edit, contentDescription = "Edit medication")
+                        Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit_medication))
                     }
                 }
             )
@@ -276,13 +279,13 @@ private fun MedicationBlock(
                     selected = state.medicationStatus == MedicationStatus.TAKEN,
                     onClick = { onStatusChange(MedicationStatus.TAKEN) },
                     shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-                    label = { Text("TAKEN") }
+                    label = { Text(stringResource(R.string.taken_upper)) }
                 )
                 SegmentedButton(
                     selected = state.medicationStatus == MedicationStatus.MISSED,
                     onClick = { onStatusChange(MedicationStatus.MISSED) },
                     shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-                    label = { Text("MISSED") }
+                    label = { Text(stringResource(R.string.missed_upper)) }
                 )
             }
         }
@@ -290,10 +293,10 @@ private fun MedicationBlock(
     if (showDoseEditor) {
         AlertDialog(
             onDismissRequest = { showDoseEditor = false },
-            title = { Text("Dose") },
+            title = { Text(stringResource(R.string.dose)) },
             text = { DoseBlock(state, onDoseChange) },
-            confirmButton = { TextButton(onClick = { showDoseEditor = false }) { Text("OK") } },
-            dismissButton = { TextButton(onClick = { showDoseEditor = false }) { Text("Cancel") } }
+            confirmButton = { TextButton(onClick = { showDoseEditor = false }) { Text(stringResource(R.string.ok)) } },
+            dismissButton = { TextButton(onClick = { showDoseEditor = false }) { Text(stringResource(R.string.cancel)) } }
         )
     }
 }
@@ -302,7 +305,7 @@ private fun DoseBlock(state: RecordInputState, onChange: (String) -> Unit) {
     OutlinedTextField(
         value = state.doseText,
         onValueChange = onChange,
-        label = { Text("Dose") },
+        label = { Text(stringResource(R.string.dose)) },
         suffix = { Text("mg") },
         modifier = Modifier.fillMaxWidth(),
         singleLine = true,
@@ -312,7 +315,7 @@ private fun DoseBlock(state: RecordInputState, onChange: (String) -> Unit) {
 
 @Composable
 private fun BloodPressureBlock(state: RecordInputState, onChange: (Int?, Int?, Int?) -> Unit) {
-    Section(title = "Blood Pressure") {
+    Section(title = stringResource(R.string.blood_pressure)) {
         Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
             NumberStepper("SYS", state.systolic, 70..220, { onChange(it, state.diastolic, state.pulse) })
             NumberStepper("DIA", state.diastolic, 40..140, { onChange(state.systolic, it, state.pulse) })
@@ -322,7 +325,7 @@ private fun BloodPressureBlock(state: RecordInputState, onChange: (Int?, Int?, I
 
 @Composable
 private fun PulseBlock(state: RecordInputState, onChange: (Int?, Int?, Int?) -> Unit) {
-    Section(title = "Pulse") {
+    Section(title = stringResource(R.string.pulse)) {
         Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
             NumberStepper("Pulse", state.pulse, 40..180, { onChange(state.systolic, state.diastolic, it) })
         }
@@ -356,7 +359,12 @@ private fun TagGroupsBlock(viewModel: MedViewModel, customTags: List<Pair<String
                             label = "Other",
                             color = color,
                             selected = false,
+<<<<<<< HEAD
                             onClick = { viewModel.setOtherInput(group.id, viewModel.otherInputs[group.id] ?: " ") }
+=======
+                            onClick = { viewModel.setOtherInput(group.id, viewModel.otherInputs[group.id] ?: " ") },
+                            label = { Text(stringResource(R.string.other)) }
+>>>>>>> codex/google-play
                         )
                     }
                 }
@@ -365,11 +373,11 @@ private fun TagGroupsBlock(viewModel: MedViewModel, customTags: List<Pair<String
                         OutlinedTextField(
                             value = viewModel.otherInputs[group.id].orEmpty(),
                             onValueChange = { viewModel.setOtherInput(group.id, it) },
-                            label = { Text("Custom ${group.title.lowercase()} tag") },
+                            label = { Text(stringResource(R.string.custom_tag, group.title.lowercase())) },
                             modifier = Modifier.weight(1f),
                             singleLine = true
                         )
-                        FilledTonalButton(onClick = { viewModel.confirmOtherTag(group.id) }) { Text("Add") }
+                        FilledTonalButton(onClick = { viewModel.confirmOtherTag(group.id) }) { Text(stringResource(R.string.add)) }
                     }
                 }
             }
@@ -379,11 +387,11 @@ private fun TagGroupsBlock(viewModel: MedViewModel, customTags: List<Pair<String
 
 @Composable
 private fun NoteBlock(state: RecordInputState, onChange: (String) -> Unit) {
-    Section(title = "Note") {
+    Section(title = stringResource(R.string.note)) {
         OutlinedTextField(
             value = state.note,
             onValueChange = onChange,
-            placeholder = { Text("Add note") },
+            placeholder = { Text(stringResource(R.string.add_note)) },
             modifier = Modifier.fillMaxWidth(),
             minLines = 2
         )
@@ -424,7 +432,7 @@ private fun StatisticsScreen(viewModel: MedViewModel) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text("Statistics", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.statistics), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         if (blocks.contains(WidgetType.AnalyticsSummaryWidget) &&
             ConfigStrictMode.assertStatisticsWidgetAllowed(viewModel.uiDefinition, WidgetType.AnalyticsSummaryWidget)
         ) {
@@ -447,7 +455,7 @@ private fun StatisticsScreen(viewModel: MedViewModel) {
 @Composable
 private fun KeyMetricsSection(metrics: List<StatisticMetric>) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-        Text("Key metrics", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.key_metrics), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.chipGap),
             verticalArrangement = Arrangement.spacedBy(AppSpacing.chipGap)
@@ -481,7 +489,7 @@ private fun MetricTile(metric: StatisticMetric) {
 private fun FindingsCarousel(findings: List<FindingCardModel>) {
     if (findings.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-        Text("Findings", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.findings), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
@@ -508,9 +516,9 @@ private fun FindingCard(finding: FindingCardModel) {
         FindingSeverity.Neutral -> MaterialTheme.colorScheme.onSurface
     }
     val severityLabel = when (finding.severity) {
-        FindingSeverity.Positive -> "Good"
-        FindingSeverity.Risk -> "Risk"
-        FindingSeverity.Neutral -> "Info"
+        FindingSeverity.Positive -> stringResource(R.string.good)
+        FindingSeverity.Risk -> stringResource(R.string.risk)
+        FindingSeverity.Neutral -> stringResource(R.string.info)
     }
     Card(
         modifier = Modifier.width(280.dp),
@@ -542,7 +550,7 @@ private fun FindingCard(finding: FindingCardModel) {
 private fun HistoryCards(records: List<LisinoprilRecord>, tagGroups: List<TagGroupDefinition>, onDelete: (String) -> Unit) {
     val formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm").withZone(ZoneId.systemDefault())
     Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-        Text("History", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.history), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         records.forEach { record ->
             var expanded by remember { mutableStateOf(false) }
             ElevatedCard(Modifier.fillMaxWidth()) {
@@ -567,7 +575,7 @@ private fun HistoryCards(records: List<LisinoprilRecord>, tagGroups: List<TagGro
                                 )
                             }
                             Text(
-                                "${record.medicationStatus.name.lowercase().replaceFirstChar { it.uppercase() }} · ${record.medicationName} ${record.doseValue?.toInt() ?: "-"} ${record.doseUnit}",
+                                "${record.medicationStatus.localizedLabel()} · ${record.medicationName} ${record.doseValue?.toInt() ?: "-"} ${record.doseUnit}",
                                 style = MaterialTheme.typography.bodyMedium
                             )
                             Text(
@@ -578,10 +586,10 @@ private fun HistoryCards(records: List<LisinoprilRecord>, tagGroups: List<TagGro
                         }
                         Box {
                             IconButton(onClick = { expanded = true }) {
-                                Icon(Icons.Default.MoreVert, contentDescription = "Actions")
+                                Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.actions))
                             }
                             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                                DropdownMenuItem(text = { Text("Delete") }, onClick = { expanded = false; onDelete(record.id) }, leadingIcon = { Icon(Icons.Default.Delete, null) })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, onClick = { expanded = false; onDelete(record.id) }, leadingIcon = { Icon(Icons.Default.Delete, null) })
                             }
                         }
                     }
@@ -610,7 +618,18 @@ private fun LisinoprilRecord.tagsWithRoles(groups: List<TagGroupDefinition>): Li
 }
 
 @Composable
+<<<<<<< HEAD
 private fun FindingSeverity.metricChipColor(): Color {
+=======
+private fun MedicationStatus.localizedLabel(): String {
+    return when (this) {
+        MedicationStatus.TAKEN -> stringResource(R.string.taken)
+        MedicationStatus.MISSED -> stringResource(R.string.missed)
+    }
+}
+
+private fun FindingSeverity.tagColorRole(): TagColorRole {
+>>>>>>> codex/google-play
     return when (this) {
         FindingSeverity.Positive -> Color(0xFF15803D)
         FindingSeverity.Risk -> MaterialTheme.colorScheme.error
@@ -715,7 +734,7 @@ private fun SettingsSheet(viewModel: MedViewModel, onDismiss: () -> Unit) {
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)
         ) {
             Text(
-                "Settings",
+                stringResource(R.string.settings),
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
             )
@@ -733,17 +752,26 @@ private fun SettingsSheet(viewModel: MedViewModel, onDismiss: () -> Unit) {
 private fun SettingsSection(section: SettingsSectionType, viewModel: MedViewModel, context: Context, reminders: List<ReminderEntity>) {
     when (section) {
         SettingsSectionType.DevicesSection ->
-            ListItem(headlineContent = { Text("Devices") }, supportingContent = { Text("Placeholder") })
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.devices)) },
+                supportingContent = { Text(stringResource(R.string.device_integrations_disabled)) }
+            )
         SettingsSectionType.HealthConnectSection ->
-            ListItem(headlineContent = { Text("Health Connect") }, supportingContent = { Text("Placeholder") })
+            ListItem(
+                headlineContent = { Text("Health Connect") },
+                supportingContent = { Text(stringResource(R.string.health_connect_disabled)) }
+            )
         SettingsSectionType.UnitsSection ->
-            ListItem(headlineContent = { Text("Units") }, supportingContent = { Text("Blood pressure: mmHg - Pulse: bpm - Dose: mg") })
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.units)) },
+                supportingContent = { Text(stringResource(R.string.units_summary)) }
+            )
         SettingsSectionType.RemindersSection ->
             RemindersSettings(viewModel, context, reminders)
         SettingsSectionType.DataExportImportSection ->
             DataExportImportSettings(viewModel, context)
         SettingsSectionType.AboutSection ->
-            ListItem(headlineContent = { Text("About") }, supportingContent = { Text(viewModel.program.displayName) })
+            ListItem(headlineContent = { Text(stringResource(R.string.about)) }, supportingContent = { Text(stringResource(R.string.app_name)) })
     }
 }
 
@@ -763,14 +791,14 @@ private fun DataExportImportSettings(viewModel: MedViewModel, context: Context) 
         }
     }
     ListItem(
-        headlineContent = { Text("Data Export / Import") },
+        headlineContent = { Text(stringResource(R.string.data_export_import)) },
         supportingContent = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (viewModel.program.dataActions.any { it.type == DataActionType.ExportCsv }) {
-                    Button(onClick = { exportCsvLauncher.launch("lisinopril-monitor.csv") }) { Text("Export CSV") }
+                    Button(onClick = { exportCsvLauncher.launch("lisinopril-monitor.csv") }) { Text(stringResource(R.string.export_csv)) }
                 }
                 if (viewModel.program.dataActions.any { it.type == DataActionType.ImportCsv }) {
-                    FilledTonalButton(onClick = { importCsvLauncher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/*")) }) { Text("Import CSV") }
+                    FilledTonalButton(onClick = { importCsvLauncher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/*")) }) { Text(stringResource(R.string.import_csv)) }
                 }
             }
         }
@@ -782,12 +810,12 @@ private fun RemindersSettings(viewModel: MedViewModel, context: Context, reminde
     val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
     var editing by remember { mutableStateOf<ReminderEntity?>(null) }
     ListItem(
-        headlineContent = { Text("Reminders") },
+        headlineContent = { Text(stringResource(R.string.reminders)) },
         supportingContent = {
             Column {
                 Button(onClick = {
                     editing = ReminderEntity(UUID.randomUUID().toString(), "Medication", "Lisinopril", 19, 30, "Daily", true)
-                }) { Text("Create reminder") }
+                }) { Text(stringResource(R.string.create_reminder)) }
                 reminders.forEach {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("${it.label} ${"%02d:%02d".format(it.hour, it.minute)}", Modifier.weight(1f))
@@ -830,30 +858,39 @@ private fun ReminderEditorDialog(initial: ReminderEntity, onDismiss: () -> Unit,
     val timePickerState = rememberTimePickerState(initialHour = hour, initialMinute = minute, is24Hour = true)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Reminder") },
+        title = { Text(stringResource(R.string.reminder)) },
         confirmButton = {
             TextButton(onClick = {
                 onSave(initial.copy(type = type, label = label, hour = hour, minute = minute, repeat = repeat))
-            }) { Text("Save") }
+            }) { Text(stringResource(R.string.save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Box {
-                    OutlinedButton(onClick = { showTypeMenu = true }) { Text(type) }
+                    OutlinedButton(onClick = { showTypeMenu = true }) { Text(reminderTypeLabel(type)) }
                     DropdownMenu(expanded = showTypeMenu, onDismissRequest = { showTypeMenu = false }) {
-                        listOf("Medication", "Measurement", "Diary").forEach {
-                            DropdownMenuItem(text = { Text(it) }, onClick = { type = it; showTypeMenu = false })
+                        listOf(
+                            "Medication" to stringResource(R.string.medication),
+                            "Measurement" to stringResource(R.string.measurement),
+                            "Diary" to stringResource(R.string.diary)
+                        ).forEach { (value, label) ->
+                            DropdownMenuItem(text = { Text(label) }, onClick = { type = value; showTypeMenu = false })
                         }
                     }
                 }
-                OutlinedTextField(value = label, onValueChange = { label = it }, label = { Text("Label") })
+                OutlinedTextField(value = label, onValueChange = { label = it }, label = { Text(stringResource(R.string.label)) })
                 OutlinedButton(onClick = { showTimePicker = true }) { Text("%02d:%02d".format(hour, minute)) }
                 Box {
-                    OutlinedButton(onClick = { showRepeatMenu = true }) { Text(repeat) }
+                    OutlinedButton(onClick = { showRepeatMenu = true }) { Text(repeatLabel(repeat)) }
                     DropdownMenu(expanded = showRepeatMenu, onDismissRequest = { showRepeatMenu = false }) {
-                        listOf("Once", "Daily", "Weekdays", "Custom days").forEach {
-                            DropdownMenuItem(text = { Text(it) }, onClick = { repeat = it; showRepeatMenu = false })
+                        listOf(
+                            "Once" to stringResource(R.string.once),
+                            "Daily" to stringResource(R.string.daily),
+                            "Weekdays" to stringResource(R.string.weekdays),
+                            "Custom days" to stringResource(R.string.custom_days)
+                        ).forEach { (value, label) ->
+                            DropdownMenuItem(text = { Text(label) }, onClick = { repeat = value; showRepeatMenu = false })
                         }
                     }
                 }
@@ -868,10 +905,32 @@ private fun ReminderEditorDialog(initial: ReminderEntity, onDismiss: () -> Unit,
                     hour = timePickerState.hour
                     minute = timePickerState.minute
                     showTimePicker = false
-                }) { Text("OK") }
+                }) { Text(stringResource(R.string.ok)) }
             },
-            dismissButton = { TextButton(onClick = { showTimePicker = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { showTimePicker = false }) { Text(stringResource(R.string.cancel)) } },
             text = { TimePicker(timePickerState) }
         )
     }
 }
+
+@Composable
+private fun reminderTypeLabel(value: String): String {
+    return when (value) {
+        "Medication" -> stringResource(R.string.medication)
+        "Measurement" -> stringResource(R.string.measurement)
+        "Diary" -> stringResource(R.string.diary)
+        else -> value
+    }
+}
+
+@Composable
+private fun repeatLabel(value: String): String {
+    return when (value) {
+        "Once" -> stringResource(R.string.once)
+        "Daily" -> stringResource(R.string.daily)
+        "Weekdays" -> stringResource(R.string.weekdays)
+        "Custom days" -> stringResource(R.string.custom_days)
+        else -> value
+    }
+}
+

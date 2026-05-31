@@ -92,8 +92,6 @@ object LisinoprilDefinitions {
             WidgetType.HistoryWidget
         ),
         settingsSections = listOf(
-            SettingsSectionType.DevicesSection,
-            SettingsSectionType.HealthConnectSection,
             SettingsSectionType.UnitsSection,
             SettingsSectionType.RemindersSection,
             SettingsSectionType.DataExportImportSection,
