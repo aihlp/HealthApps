@@ -1,0 +1,1 @@
+-keep,allowobfuscation,allowshrinking class com.medmonitoring.app.ui.MedViewModel
