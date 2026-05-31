@@ -54,6 +54,7 @@ import kotlinx.coroutines.launch
 private object AppSpacing {
     val xs = 4.dp
     val sm = 8.dp
+    val chipGap = 8.dp
     val md = 16.dp
     val lg = 24.dp
     val sectionGap = 20.dp
@@ -262,7 +263,9 @@ private fun MedicationBlock(
                 headlineContent = { Text("Medication", fontWeight = FontWeight.SemiBold) },
                 supportingContent = { Text("Lisinopril ${state.doseText.ifBlank { "10" }} mg") },
                 trailingContent = {
-                    TextButton(onClick = { showDoseEditor = true }) { Text("Edit") }
+                    IconButton(onClick = { showDoseEditor = true }) {
+                        Icon(Icons.Default.Edit, contentDescription = "Edit medication")
+                    }
                 }
             )
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
@@ -333,7 +336,10 @@ private fun TagGroupsBlock(viewModel: MedViewModel, customTags: List<Pair<String
         val color = group.colorRole.materialColor()
         Section(title = group.title, titleColor = color) {
             Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.chipGap),
+                    verticalArrangement = Arrangement.spacedBy(AppSpacing.chipGap)
+                ) {
                     tags.forEach { tag ->
                         FilterChip(
                             selected = selected.contains(tag),
@@ -454,7 +460,10 @@ private fun StatisticsScreen(viewModel: MedViewModel) {
 private fun KeyMetricsSection(metrics: List<StatisticMetric>) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
         Text("Key metrics", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(AppSpacing.chipGap),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.chipGap)
+        ) {
             metrics.forEach { metric ->
                 MetricTile(metric)
             }
@@ -528,7 +537,10 @@ private fun FindingCard(finding: FindingCardModel) {
             }
             Text(finding.message, style = MaterialTheme.typography.bodyMedium)
             Text(finding.basis, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.chipGap),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.chipGap)
+            ) {
                 finding.metrics.drop(1).take(3).forEach { metric ->
                     val value = metric.unit?.let { "${metric.value} $it" } ?: metric.value
                     CompactTagChip("${metric.label}: $value", finding.severity.tagColorRole())
@@ -581,7 +593,6 @@ private fun HistoryCards(records: List<LisinoprilRecord>, tagGroups: List<TagGro
                                 Icon(Icons.Default.MoreVert, contentDescription = "Actions")
                             }
                             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                                DropdownMenuItem(text = { Text("Edit") }, onClick = { expanded = false }, leadingIcon = { Icon(Icons.Default.Edit, null) })
                                 DropdownMenuItem(text = { Text("Delete") }, onClick = { expanded = false; onDelete(record.id) }, leadingIcon = { Icon(Icons.Default.Delete, null) })
                             }
                         }
@@ -590,7 +601,10 @@ private fun HistoryCards(records: List<LisinoprilRecord>, tagGroups: List<TagGro
                         tagGroups.forEach { group ->
                             val tags = record.tagsForGroup(group.id)
                             if (tags.isNotEmpty()) {
-                                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.chipGap),
+                                    verticalArrangement = Arrangement.spacedBy(AppSpacing.chipGap)
+                                ) {
                                     tags.forEach { tag -> CompactTagChip(tag, group.colorRole) }
                                 }
                             }

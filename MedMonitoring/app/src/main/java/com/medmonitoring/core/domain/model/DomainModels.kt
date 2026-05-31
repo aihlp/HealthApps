@@ -170,6 +170,7 @@ data class AnalyticsConfig(
     val actions: List<ActionConfig>,
     val tagGroups: List<TagGroupConfig>,
     val rules: List<AnalyticsRule>,
+    val dashboardMetricOrder: List<String> = emptyList(),
     val thresholds: AnalyticsThresholds = AnalyticsThresholds()
 )
 
